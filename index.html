@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>🌸 Valentine Lily Hop · GitHub ready</title>
+  <!-- 
+    Valentine's moving buttons – colourful lilies & flowers.
+    Two clickable BUTTONS that always run away. Funny text. 
+    Fully responsive, phone optimized. One‑file GitHub charm.
+  -->
+  <style>
+    /* ------------------------------------------------
+       RESET & VALENTINE FLORAL VIBES
+    ------------------------------------------------ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 40%, #ffe4ec, #ffd0dd);
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ---------- FLOATING FLOWER BACKGROUND (lilies, roses, blossoms) ---------- */
+    .flower-paradise {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bloom {
+      position: absolute;
+      font-size: clamp(32px, 12vw, 70px);
+      user-select: none;
+      filter: drop-shadow(0 10px 12px rgba(255, 100, 150, 0.25));
+      animation: floatLily 14s infinite alternate ease-in-out;
+      opacity: 0.85;
+    }
+
+    @keyframes floatLily {
+      0% { transform: translateY(0px) rotate(-3deg); }
+      100% { transform: translateY(-32px) rotate(6deg); }
+    }
+
+    /* every flower gets different delay */
+    .bloom:nth-child(odd) { animation-delay: 0.5s; }
+    .bloom:nth-child(even) { animation-delay: 1.8s; }
+
+    /* ---------- MAIN VALENTINE CARD (glassy, soft) ---------- */
+    .valentine-pavilion {
+      background: rgba(255, 244, 250, 0.7);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 56px 28px 56px 28px;
+      border: 2px solid rgba(255, 200, 220, 0.7);
+      box-shadow: 0 25px 45px rgba(200, 80, 120, 0.25);
+      padding: 32px 24px;
+      width: 100%;
+      max-width: 580px;
+      position: relative;
+      z-index: 15;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #b33b5e;
+      text-shadow: 3px 3px 0 #ffe2ef, 5px 5px 18px #ffb1c2;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+    }
+
+    .heart-pulse {
+      display: inline-block;
+      animation: thump 1.5s infinite;
+    }
+
+    @keyframes thump {
+      0% { transform: scale(1); }
+      60% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    .question-love {
+      font-size: 1.9rem;
+      background: rgba(255, 230, 240, 0.7);
+      padding: 12px 24px;
+      border-radius: 100px 30px 100px 30px;
+      backdrop-filter: blur(6px);
+      border: 2px solid #ffa5c0;
+      color: #a53f5e;
+      font-weight: 700;
+      display: inline-block;
+      width: fit-content;
+      line-height: 1.3;
+    }
+
+    /* ---------- FUNNY MESSAGE ZONE (always changing) ---------- */
+    .tease-message {
+      background: #ffe9f0;
+      padding: 20px 18px;
+      border-radius: 80px 20px 80px 20px;
+      border: 4px dashed #ff6699;
+      color: #87234b;
+      font-size: 1.45rem;
+      font-weight: 600;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      box-shadow: inset 0 0 0 5px rgba(255, 220, 240, 0.6);
+      backdrop-filter: blur(3px);
+      word-break: break-word;
+    }
+
+    /* ---------- BUTTON PLAYGROUND – both mischievous and "unclickable" ---------- */
+    .button-jungle {
+      position: relative;
+      width: 100%;
+      min-height: 180px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 5px;
+    }
+
+    .naughty-btn {
+      position: absolute;  /* free movement inside panel */
+      padding: 16px 28px;
+      border: none;
+      background: linear-gradient(145deg, #ff89ae, #ff577a);
+      color: white;
+      font-size: 1.7rem;
+      font-weight: bold;
+      border-radius: 100px 30px 100px 30px;
+      box-shadow: 0 9px 0 #982d4a, 0 15px 25px #d45e7e;
+      text-shadow: 2px 2px 0 #a13652;
+      letter-spacing: 3px;
+      transition: left 0.18s ease, top 0.18s ease, transform 0.08s;
+      cursor: pointer;
+      border: 2px solid #fff2f5;
+      min-width: 160px;
+      touch-action: none;   /* better mobile feel */
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-yes {
+      background: linear-gradient(145deg, #ff7aa2, #ff3d6c);
+    }
+
+    .btn-no {
+      background: linear-gradient(145deg, #c067a6, #aa4e85);
+    }
+
+    .naughty-btn:active {
+      transform: scale(0.94);
+      box-shadow: 0 4px 0 #982d4a, 0 10px 20px #f598b2;
+    }
+
+    /* ---------- FOOTER / SWEET NOTE ---------- */
+    .github-note {
+      color: #bc4b6a;
+      font-size: 0.95rem;
+      background: #ffdee8c9;
+      padding: 10px 24px;
+      border-radius: 50px;
+      backdrop-filter: blur(2px);
+      border: 1px solid #ffb7c9;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    /* ---------- PHONE OPTIMIZATION (perfect on small screens) ---------- */
+    @media (max-width: 550px) {
+      .valentine-pavilion {
+        padding: 24px 18px;
+      }
+      h1 {
+        font-size: 1.95rem;
+      }
+      .question-love {
+        font-size: 1.6rem;
+        padding: 8px 18px;
+      }
+      .tease-message {
+        font-size: 1.25rem;
+        padding: 16px 12px;
+        min-height: 90px;
+      }
+      .naughty-btn {
+        padding: 14px 16px;
+        font-size: 1.45rem;
+        min-width: 135px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .naughty-btn {
+        min-width: 120px;
+        font-size: 1.3rem;
+        padding: 12px 12px;
+      }
+    }
+
+    /* ---------- extra love: button container must be relative ---------- */
+    .button-jungle {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       COLORFUL LILY & FLOWER PARADISE (VALENTINE DREAM)
+  ================================================= -->
+  <div class="flower-paradise">
+    <div class="bloom" style="top: 3%; left: 1%;">🌸</div>
+    <div class="bloom" style="top: 12%; right: 4%; font-size: 62px;">🌷</div>
+    <div class="bloom" style="bottom: 15%; left: 6%;">🌹</div>
+    <div class="bloom" style="top: 25%; left: 20%;">🌺</div>
+    <div class="bloom" style="bottom: 30%; right: 9%; font-size: 68px;">🌻</div>
+    <div class="bloom" style="top: 70%; left: 12%;">🌼</div>
+    <div class="bloom" style="top: 50%; right: 15%;">💐</div>
+    <div class="bloom" style="bottom: 5%; left: 25%;">🏵️</div>
+    <div class="bloom" style="top: 80%; right: 3%;">🌞🌷</div>
+    <div class="bloom" style="top: 42%; left: 80%;">🌿🌸</div>
+    <div class="bloom" style="bottom: 20%; left: 70%;">🌱🌺</div>
+    <div class="bloom" style="top: 88%; right: 20%;">💮</div>
+    <div class="bloom" style="top: 10%; left: 50%; font-size: 80px;">🌷</div>
+    <div class="bloom" style="bottom: 45%; left: 40%;">🌸🌸</div>
+  </div>
+
+  <!-- ================================================
+         MAIN VALENTINE CARD – MOVING BUTTONS + FUNNY TEXT
+  ================================================= -->
+  <div class="valentine-pavilion">
+    <h1>
+      <span>💗 BE MINE</span>
+      <span class="heart-pulse">❤️</span>
+    </h1>
+    <div class="question-love">
+      🌸 Will you be my Valentine? 🌸
+    </div>
+
+    <!-- funny text area — changes with button escapes & clicks -->
+    <div id="funnyPhrase" class="tease-message">
+      🌺 Catch the button... if you can!
+    </div>
+
+    <!-- TWO BUTTONS – both ARE clickable, but they RUNAWAY (not not clickable) -->
+    <div id="buttonArena" class="button-jungle">
+      <button id="yesBtn" class="naughty-btn btn-yes">💖 YES</button>
+      <button id="noBtn" class="naughty-btn btn-no">💔 NO</button>
+    </div>
+
+    <div class="github-note">
+      ⚡ buttons are programmed to escape ⚡ <br style="display: none;"> 
+      🌿 one‑file Valentine · GitHub ready 🌿
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // ----- mischievous button core -----
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const arena = document.getElementById('buttonArena');
+      const funnyEl = document.getElementById('funnyPhrase');
+
+      // ----- F U N N Y  messages (valentine style) -----
+      const escapeMessages = [
+        "💨 Too slow, sweetheart!",
+        "😜 Almost.. but nope!",
+        "🌸 lilies move faster!",
+        "🌺 You're quick, I'm quicker!",
+        "💘 Cupid missed!",
+        "🌷 Catch me? never~",
+        "💌 Maybe next click!",
+        "✨ So close, my love!",
+        "🍬 Sweet evasion!",
+        "🏵️ You can't press this!",
+        "🌹 Oops! I jumped~",
+        "💗 haha, move again!",
+        "🌸 button says no!",
+        "🌿 try again, cutie!",
+        "💖 Not today, Valentine!"
+      ];
+
+      // ----- make both buttons escape on hover / touch -----
+      function runaway(triggerBtn) {
+        if (!yesBtn || !noBtn) return;
+
+        // move both buttons, including the triggered one (all slippery)
+        moveButtonRandomly(yesBtn);
+        moveButtonRandomly(noBtn);
+        if (triggerBtn) moveButtonRandomly(triggerBtn); // extra scoot
+
+        // pick random tease
+        const msg = escapeMessages[Math.floor(Math.random() * escapeMessages.length)];
+        funnyEl.innerHTML = `💬 ${msg} 💬`;
+      }
+
+      // ----- reposition a button inside the arena (absolute) -----
+      function moveButtonRandomly(btn) {
+        if (!btn || !arena) return;
+
+        // ensure button is absolute-positioned
+        if (!btn.classList.contains('abs-placed')) {
+          btn.style.position = 'absolute';
+          btn.classList.add('abs-placed');
+        }
+
+        const arenaRect = arena.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+
+        // button width/height (including margin/padding)
+        const btnW = btnRect.width;
+        const btnH = btnRect.height;
+
+        // safe boundaries (stay fully inside arena)
+        let maxLeft = arenaRect.width - btnW - 4;   // 4px safety
+        let maxTop = arenaRect.height - btnH - 4;
+
+        // avoid negative boundaries
+        maxLeft = Math.max(10, maxLeft);
+        maxTop = Math.max(10, maxTop);
+
+        // random position
+        let newLeft = Math.floor(Math.random() * maxLeft);
+        let newTop = Math.floor(Math.random() * maxTop);
+
+        // but keep some margin from edges
+        newLeft = Math.max(2, Math.min(newLeft, maxLeft));
+        newTop = Math.max(2, Math.min(newTop, maxTop));
+
+        btn.style.left = newLeft + 'px';
+        btn.style.top = newTop + 'px';
+      }
+
+      // ----- attach escape listeners: hover (mouse) + touch (mobile) -----
+      function addEscapeListeners(btn) {
+        if (!btn) return;
+
+        // mouse enter -> flee!
+        btn.addEventListener('mouseenter', function(e) {
+          e.preventDefault();
+          runaway(btn);
+        });
+
+        // touch start -> run away immediately (prevent default to avoid double tap)
+        btn.addEventListener('touchstart', function(e) {
+          e.preventDefault();
+          runaway(btn);
+        }, { passive: false });
+
+        // also move on click attempt? click is still handled but we also move
+        btn.addEventListener('click', function(e) {
+          // we handle click separately, but also move after click for extra fun
+          // click actions are below (YES/NO specific)
+        });
+      }
+
+      // ----- INIT: set absolute positions + arena relative -----
+      function initPositions() {
+        arena.style.position = 'relative';
+        arena.style.minHeight = '180px';
+
+        if (yesBtn) {
+          yesBtn.style.position = 'absolute';
+          yesBtn.style.left = '12px';
+          yesBtn.style.top = '12px';
+          yesBtn.classList.add('abs-placed');
+        }
+        if (noBtn) {
+          noBtn.style.position = 'absolute';
+          noBtn.style.left = '200px';  // will adjust on resize
+          noBtn.style.top = '12px';
+          noBtn.classList.add('abs-placed');
+        }
+
+        // small screen alignment
+        setTimeout(() => {
+          if (window.innerWidth < 500 && arena) {
+            const arenaW = arena.clientWidth;
+            if (yesBtn) yesBtn.style.left = '8px';
+            if (noBtn && arenaW > 80) {
+              const noW = noBtn.clientWidth;
+              noBtn.style.left = Math.max(8, arenaW - noW - 12) + 'px';
+            }
+          }
+        }, 30);
+      }
+
+      // ----- YES button click – funny acceptance -----
+      function onYesClick(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        funnyEl.innerHTML = '💞 YES! You caught me! 💞<br> 🌷 I love you! 🌷';
+        // still run away – it's fun!
+        moveButtonRandomly(yesBtn);
+        moveButtonRandomly(noBtn);
+      }
+
+      // ----- NO button click – funny rejection (but sweet)-----
+      function onNoClick(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        funnyEl.innerHTML = '😘 NO? I know you mean YES! 😘<br> 💗 try again, baby 💗';
+        moveButtonRandomly(noBtn);
+        moveButtonRandomly(yesBtn);
+      }
+
+      // ----- attach CLICK listeners (buttons ARE clickable) -----
+      if (yesBtn) yesBtn.addEventListener('click', onYesClick);
+      if (noBtn) noBtn.addEventListener('click', onNoClick);
+
+      // ----- add escape listeners to both buttons -----
+      addEscapeListeners(yesBtn);
+      addEscapeListeners(noBtn);
+
+      // ----- reposition on resize to keep inside panel -----
+      window.addEventListener('resize', function() {
+        if (!arena) return;
+        const arenaW = arena.clientWidth;
+        const arenaH = arena.clientHeight;
+
+        if (yesBtn) {
+          let leftVal = parseFloat(yesBtn.style.left) || 12;
+          let topVal = parseFloat(yesBtn.style.top) || 12;
+          const btnW = yesBtn.clientWidth;
+          const btnH = yesBtn.clientHeight;
+          if (leftVal + btnW > arenaW - 10) yesBtn.style.left = Math.max(2, arenaW - btnW - 12) + 'px';
+          if (topVal + btnH > arenaH - 10) yesBtn.style.top = Math.max(2, arenaH - btnH - 12) + 'px';
+        }
+
+        if (noBtn) {
+          let leftVal = parseFloat(noBtn.style.left) || 200;
+          let topVal = parseFloat(noBtn.style.top) || 12;
+          const btnW = noBtn.clientWidth;
+          const btnH = noBtn.clientHeight;
+          if (leftVal + btnW > arenaW - 10) noBtn.style.left = Math.max(2, arenaW - btnW - 12) + 'px';
+          if (topVal + btnH > arenaH - 10) noBtn.style.top = Math.max(2, arenaH - btnH - 12) + 'px';
+        }
+      });
+
+      // ----- periodic movement – extra slippery (but gentle) -----
+      setInterval(() => {
+        // 40% chance to move buttons & change message
+        if (Math.random() > 0.6) {
+          moveButtonRandomly(yesBtn);
+          moveButtonRandomly(noBtn);
+          const msg = escapeMessages[Math.floor(Math.random() * escapeMessages.length)];
+          funnyEl.innerHTML = `🌸 ${msg} 🌸`;
+        }
+      }, 2000);
+
+      // ----- additional: tap on blank area moves both (playful) -----
+      arena.addEventListener('touchstart', function(e) {
+        if (e.target === arena || e.target.classList.contains('button-jungle')) {
+          e.preventDefault();
+          moveButtonRandomly(yesBtn);
+          moveButtonRandomly(noBtn);
+          funnyEl.innerHTML = '🌿 you touched the flowers! 🌿';
+        }
+      }, { passive: false });
+
+      arena.addEventListener('mouseenter', function(e) {
+        if (e.target === arena) {
+          // subtle: move a bit when mouse enters background
+          if (Math.random() > 0.5) {
+            moveButtonRandomly(yesBtn);
+            moveButtonRandomly(noBtn);
+          }
+        }
+      });
+
+      // ----- disable right click on buttons for smoothness -----
+      if (yesBtn) yesBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+      if (noBtn) noBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      // ----- START the mischief -----
+      initPositions();
+
+      // set initial funny phrase
+      funnyEl.innerHTML = '💋 Catch the YES button… if you dare 💋';
+
+      // final small adjustment for galaxy fold / ultra narrow
+      window.dispatchEvent(new Event('resize'));
+    })();
+  </script>
+
+  <!-- ensure absolute positioning works even if style overridden -->
+  <style>
+    .button-jungle {
+      position: relative;
+    }
+    .naughty-btn.abs-placed {
+      position: absolute !important;
+      margin: 0;
+    }
+    /* phone optimization: buttons inside panel */
+    @media (max-width: 450px) {
+      .naughty-btn.abs-placed {
+        min-width: 130px;
+        padding: 12px 10px;
+      }
+    }
+    /* additional lilies and glam */
+    .valentine-pavilion {
+      border: 3px solid #ffb7c5;
+      background: rgba(255, 235, 245, 0.75);
+    }
+  </style>
+
+  <!--  
+    GitHub ready – single Valentine file, fully responsive, 
+    two moving buttons, funny texts, lilies galore.
+  -->
+</body>
+</html>
